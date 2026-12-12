@@ -182,6 +182,8 @@ PUT /api/books/<book_id>/chapters/<chapter_id>
 | title | string | 否 | 章节标题 |
 | content | string | 否 | 章节内容 |
 
+标题与正文可以只传一项，另一项沿用原值。修改同样走「算法风控 + AI 审核」：通过返回 200；需要人工复核返回 202 且线上保持原样；未通过返回 400。修改后的正文会与本书其它章节做近似比对。
+
 ## 删除章节
 
 ```
@@ -195,6 +197,8 @@ DELETE /api/books/<book_id>/chapters/<chapter_id>
 | 参数 | 类型 | 必填 | 说明 |
 |------|------|------|------|
 | token | string | 是 | 认证 Token |
+
+为避免章节序号整体错位，当前**只允许删除最后一章**：`chapter_id` 必须等于当前目录的章节总数，否则返回 400 并提示当前只支持删除末章。删除后会重建目录、修正 VIP 起始章，已购买的记录保留。
 
 ## 作品月票
 
@@ -293,6 +297,34 @@ GET /api/book
 | search | string | 否 | 搜索关键词，匹配书名 / 作者 / 简介 / 标签 |
 | q | string | 否 | 搜索关键词（`search` 的等价写法） |
 | tag | string | 否 | 按标签筛选，可与关键词叠加 |
+| work | string | 否 | `fanwork` 只看同人、`original` 只看原创 |
+| status | string | 否 | `serial` 连载中、`completed` 已完结 |
+| words | string | 否 | 字数档位：`lt10` / `10-30` / `30-100` / `gt100`（单位：万字） |
+| updated | string | 否 | 更新时间档位：`7d` / `30d` / `90d` |
+
+每本书返回 `status`（serial / completed）、`word_count`（字数，按汉字 1 字、连续英文数字 1 词统计）、`chapter_count`（章节数）与 `updated_at`（最近更新时间）。筛选条件可以任意组合。
+
+### 设置连载状态
+
+```
+POST /api/book/<book_id>/status
+```
+
+**需要认证**（Session，且仅书籍作者本人可操作）
+
+| 参数 | 类型 | 必填 | 说明 |
+|------|------|------|------|
+| status | string | 是 | `serial`（连载中）或 `completed`（已完结） |
+
+切换状态不触发内容审核，也不会改变最近更新时间；已完结的书仍可继续发布章节，随时可以改回连载中。
+
+### 清空搜索历史
+
+```
+DELETE /api/search/history
+```
+
+**需要认证**（Session）。只清空当前账号的搜索历史；游客的搜索历史保存在浏览器本地。
 
 ### 修改书籍标签
 

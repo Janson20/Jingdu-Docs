@@ -52,8 +52,8 @@ POST /coin/api/checkin
 GET /coin/api/tasks
 ```
 
-返回经验任务（`kind: "exp"`）与 AI 每日任务（`kind: "ai"`）两组，每项包含 `id`、`name`、`reward`、
-`progress`、`target`、`done`、`claimed`、`claimable`。
+返回站内行为任务（`kind: "exp"`）一组，每项包含 `id`、`name`、`reward`、
+`progress`、`target`、`done`、`claimed`、`claimable`。AI 每日任务已下线。
 
 ### 领取任务奖励
 
@@ -64,7 +64,7 @@ Content-Type: application/json
 {"task_kind": "exp", "task_id": "daily_visit"}
 ```
 
-- `task_kind`：`exp`（站内行为任务）或 `ai`（AI 每日任务）
+- `task_kind`：仅支持 `exp`（站内行为任务）
 - 成功：`{"success": true, "message": "...", "reward": 10, "balance": 1160}`
 - 失败（未完成 / 已领取 / 参数无效）：**400** 与 `{"success": false, "message": "..."}`
 
@@ -92,7 +92,7 @@ GET /coin/api/ledger?page=1&source=checkin
 | `migration` | 存量用户补发 |
 | `checkin` | 每日签到 |
 | `exp_task` | 站内行为任务 |
-| `ai_task` | AI 每日任务 |
+| `level_benefit` | 等级每月权益 |
 | `achievement` | 成就任务 |
 | `like` | 内容被点赞 |
 | `dislike` | 内容被点踩 |
@@ -298,19 +298,6 @@ POST /acp/api/monthly-tickets/<id>/revoke {"reason":"..."}
 ```
 
 撤销异常票会扣回作者已得的 200，不向用户退款。
-
-## 移动端接口（`/api/app/*`）
-
-统一使用 `Authorization: Bearer <token>`，响应封装为 `{"success": true, "data": {...}}`
-或 `{"success": false, "error": {"code": "...", "message": "..."}}`。
-
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| GET | `/api/app/coins` | 净币概览（余额、签到状态、任务、成就、兑换额度） |
-| POST | `/api/app/coins/checkin` | 每日签到 |
-| POST | `/api/app/coins/tasks/claim` | 领取任务奖励，体为 `{"task_kind": "exp", "task_id": "daily_visit"}` |
-| POST | `/api/app/coins/exchange` | 兑换 AI 积分 |
-| GET | `/api/app/coins/ledger?page=1` | 净币流水（分页） |
 
 ## 与 VIP 章节相关的既有接口变化
 

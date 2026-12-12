@@ -66,6 +66,7 @@ API 支持两种认证方式：
 | 内容互动 | 帖子 / 博客 / 资源的点赞、收藏、转发、评论与卡片 | [作品流](/features/works#统一互动) |
 | 作品流 | 首页无限滚动、类别切换、我的作品 | [作品流接口](/api/works) |
 | DeepSeek | AI 对话代理 | [DeepSeek 代理](/api/deepseek) |
+| 文档生成 | 执行 python-docx / python-pptx 代码生成 Word / PPT | [文档生成接口](/api/docgen) |
 
 ## 统一内容互动接口
 

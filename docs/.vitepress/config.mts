@@ -90,6 +90,7 @@ export default defineConfig({
           { text: '作品流接口', link: '/api/works' },
           { text: '私信接口', link: '/api/message' },
           { text: 'DeepSeek 代理', link: '/api/deepseek' },
+          { text: '文档生成接口', link: '/api/docgen' },
         ]
       },
       {

@@ -175,3 +175,7 @@ GET /api/deepseek/stats
 ```
 
 **需要认证**
+
+## 相关接口
+
+- [文档生成接口](/api/docgen)：使用同一套 Token / 开发者 Key 认证，提交 Python 代码生成 Word / PPT 文件。
